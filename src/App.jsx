@@ -8,544 +8,375 @@ function App() {
   const [formStatus, setFormStatus] = useState("");
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowIntro(false);
-    }, 3000);
-
+    const timer = setTimeout(() => setShowIntro(false), 3000);
     return () => clearTimeout(timer);
   }, []);
+
+  const whatsappLink = "https://wa.me/919881970904";
+
+  const services = [
+    {
+      icon: "🤖",
+      title: "AI DEVELOPMENT",
+      desc: "Intelligent AI-powered solutions for tomorrow."
+    },
+    {
+      icon: "💻",
+      title: "WEB DEVELOPMENT",
+      desc: "Modern and professional website development."
+    },
+    {
+      icon: "📱",
+      title: "APP DEVELOPMENT",
+      desc: "Smart mobile applications and digital experiences."
+    },
+    {
+      icon: "⚙️",
+      title: "AUTOMATION",
+      desc: "Innovative automation and smart technology."
+    }
+  ];
+
+  const products = [
+    { number: "01", title: "PRODUCT ONE" },
+    { number: "02", title: "PRODUCT TWO" },
+    { number: "03", title: "PRODUCT THREE" }
+  ];
+
+  const team = [
+    {
+      image: "/yash.webp",
+      name: "Mr. Yash Wagh",
+      role: "FOUNDER"
+    },
+    {
+      image: "/avdhut.webp",
+      name: "Avdhut Galande",
+      role: "CO-FOUNDER"
+    },
+    {
+      image: "/chaitanya.webp",
+      name: "Chaitanya Kadam",
+      role: "CO-FOUNDER"
+    },
+    {
+      image: "/sai.webp",
+      name: "Sai Navale",
+      role: "MANAGER"
+    }
+  ];
 
   const closeMenu = () => setMenuOpen(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
     setFormStatus("Sending...");
+
+    const formData = new FormData(e.target);
 
     try {
       const response = await fetch(
         "https://formsubmit.co/ajax/aizynex01@gmail.com",
         {
           method: "POST",
-          headers: {
-            Accept: "application/json",
-          },
-          body: formData,
+          body: formData
         }
       );
 
       const result = await response.json();
 
-      if (response.ok && result.success) {
-        setFormStatus("Thank you! Your message has been sent.");
-        form.reset();
+      if (result.success === true || result.success === "true") {
+        setFormStatus("Message sent successfully!");
+        e.target.reset();
       } else {
-        setFormStatus("Unable to send. Please try again.");
+        setFormStatus("Message could not be sent. Please try again.");
       }
     } catch {
-      setFormStatus("Connection error. Please try again.");
+      setFormStatus("Something went wrong. Please try again.");
     }
   };
 
-  const services = [
-    {
-      number: "01",
-      icon: "🤖",
-      title: "AI DEVELOPMENT",
-      description:
-        "Exploring intelligent AI-powered solutions for real-world challenges.",
-    },
-    {
-      number: "02",
-      icon: "💻",
-      title: "WEB DEVELOPMENT",
-      description:
-        "Modern, responsive and professional websites for the digital world.",
-    },
-    {
-      number: "03",
-      icon: "📱",
-      title: "APP DEVELOPMENT",
-      description:
-        "Smart and user-friendly mobile application experiences.",
-    },
-    {
-      number: "04",
-      icon: "⚙️",
-      title: "AUTOMATION",
-      description:
-        "Exploring automation to make everyday processes smarter.",
-    },
-  ];
-
-  const team = [
-    {
-      initials: "YW",
-      name: "Mr. Yash Wagh",
-      role: "FOUNDER",
-      description: "Founder – ZYNEX Technologies",
-    },
-    {
-      initials: "AG",
-      name: "Avdhut Galande",
-      role: "CO-FOUNDER",
-      description: "Co-Founder – ZYNEX Technologies",
-    },
-    {
-      initials: "CK",
-      name: "Chaitanya Kadam",
-      role: "CO-FOUNDER",
-      description: "Co-Founder – ZYNEX Technologies",
-    },
-    {
-      initials: "SN",
-      name: "Sai Navale",
-      role: "MANAGER",
-      description: "Manager – ZYNEX Technologies",
-    },
-  ];
-
-  const products = [
-    {
-      number: "01",
-      title: "PRODUCT 01",
-      description: "Our first ZYNEX product will be showcased here.",
-    },
-    {
-      number: "02",
-      title: "PRODUCT 02",
-      description: "New technology ideas are being explored.",
-    },
-    {
-      number: "03",
-      title: "PRODUCT 03",
-      description: "Stay connected for upcoming innovations.",
-    },
-  ];
+  if (showIntro) {
+    return (
+      <div className="intro-screen">
+        <img src="/zynex-logo.webp" alt="ZYNEX Technologies" />
+        <p>INNOVATE. CREATE. INSPIRE.</p>
+      </div>
+    );
+  }
 
   return (
-    <>
-      {/* INTRO ANIMATION */}
-      {showIntro && (
-        <div className="intro-screen">
-          <div className="intro-content">
-            <img
-              src="/zynex-logo.webp"
-              alt="ZYNEX Technologies"
-              className="intro-logo"
-            />
-            <p>INNOVATE. CREATE. INSPIRE.</p>
-            <div className="intro-loader"></div>
-          </div>
-        </div>
-      )}
+    <div className="app">
 
       {/* NAVBAR */}
-      <header className="navbar">
+      <nav className="navbar">
         <a href="#home" className="brand" onClick={closeMenu}>
-          <img
-            src="/zynex-logo.webp"
-            alt="ZYNEX Technologies"
-            className="brand-logo"
-          />
+          <img src="/zynex-logo.webp" alt="ZYNEX Logo" />
         </a>
 
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
         >
           ☰
         </button>
 
-        <nav className={menuOpen ? "nav-links active" : "nav-links"}>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#services" onClick={closeMenu}>Services</a>
-          <a href="#projects" onClick={closeMenu}>Projects</a>
-          <a href="#products" onClick={closeMenu}>Products</a>
-          <a href="#blog" onClick={closeMenu}>Blog</a>
-          <a href="#team" onClick={closeMenu}>Our Team</a>
-          <a href="#careers" onClick={closeMenu}>Careers</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
-        </nav>
-      </header>
+        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
+          {[
+            "Home",
+            "About",
+            "Services",
+            "Products",
+            "Projects",
+            "Team",
+            "Contact"
+          ].map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              onClick={closeMenu}
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+      </nav>
 
-      <main>
-        {/* HOME */}
-        <section className="hero section" id="home">
-          <div className="hero-content">
-            <span className="eyebrow">
-              WELCOME TO ZYNEX TECHNOLOGIES
-            </span>
+      {/* HERO */}
+      <section className="hero" id="home">
+        <div className="hero-content">
+          <p className="hero-tag">
+            WELCOME TO ZYNEX TECHNOLOGIES
+          </p>
 
-            <h1>
-              BUILDING THE <span>FUTURE</span> WITH TECHNOLOGY.
-            </h1>
+          <h1>
+            BUILDING THE FUTURE
+            <br />
+            WITH <span>TECHNOLOGY</span>
+          </h1>
 
-            <p>
-              Exploring the power of Artificial Intelligence, Software
-              and Automation to create a smarter tomorrow.
-            </p>
+          <p>
+            We believe in innovation, creativity and technology
+            to build a smarter tomorrow.
+          </p>
 
-            <div className="hero-buttons">
-              <a href="#services" className="btn-primary">
-                EXPLORE SERVICES
-              </a>
+          <div className="hero-buttons">
+            <a href="#services" className="primary-btn">
+              EXPLORE MORE
+            </a>
 
-              <a href="#contact" className="btn-outline">
-                CONTACT US
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="orbit orbit-one"></div>
-            <div className="orbit orbit-two"></div>
-            <div className="orbit orbit-three"></div>
-
-            <div className="hero-logo-center">
-              <img
-                src="/zynex-logo.webp"
-                alt="ZYNEX Technologies Logo"
-              />
-            </div>
-
-            <div className="rocket-orbit">
-              <span>🚀</span>
-            </div>
-          </div>
-
-          <div className="hero-bottom">
-            INNOVATE. CREATE. INSPIRE.
-          </div>
-        </section>
-
-        {/* ABOUT */}
-        <section className="about section" id="about">
-          <div className="section-heading">
-            <span>WHO WE ARE</span>
-            <h2>
-              ABOUT <span>ZYNEX</span>
-            </h2>
-          </div>
-
-          <div className="about-content">
-            <div>
-              <h3>Technology for a Better Tomorrow.</h3>
-
-              <p>
-                ZYNEX Technologies is an emerging technology initiative
-                focused on exploring innovative ideas in AI, software,
-                automation and digital solutions.
-              </p>
-
-              <p>
-                Our vision is to learn, create and develop technology
-                that can make a meaningful difference.
-              </p>
-            </div>
-
-            <div className="about-highlight">
-              <img
-                src="/zynex-logo.webp"
-                alt="ZYNEX Logo"
-                className="about-logo"
-              />
-
-              <h3>INNOVATION</h3>
-
-              <p>
-                Think beyond limits. Build beyond expectations.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SERVICES */}
-        <section className="services section" id="services">
-          <div className="section-heading">
-            <span>WHAT WE EXPLORE</span>
-            <h2>
-              OUR <span>SERVICES</span>
-            </h2>
-            <p>Ideas and technology for the next generation.</p>
-          </div>
-
-          <div className="services-grid">
-            {services.map((service) => (
-              <article
-                className="service-card"
-                key={service.number}
-              >
-                <span className="service-number">
-                  {service.number}
-                </span>
-
-                <div className="service-icon">
-                  {service.icon}
-                </div>
-
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span className="service-line"></span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* PROJECTS */}
-        <section className="projects section" id="projects">
-          <div className="section-heading">
-            <span>IDEAS IN DEVELOPMENT</span>
-            <h2>
-              OUR <span>PROJECTS</span>
-            </h2>
-          </div>
-
-          <div className="project-showcase">
-            <div className="project-visual">
-              <div className="farm-icon">🌱</div>
-              <div className="project-orbit"></div>
-            </div>
-
-            <div className="project-info">
-              <span className="project-tag">
-                CONCEPT PROJECT
-              </span>
-
-              <h3>SMART AGRICULTURE SYSTEM</h3>
-
-              <p>
-                Exploring how sensors, AI and automation could help
-                improve agricultural monitoring and support smarter
-                farming decisions.
-              </p>
-
-              <span className="project-status">
-                CONCEPT / EXPLORATION
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* PRODUCTS */}
-        <section className="products section" id="products">
-          <div className="section-heading">
-            <span>OUR INNOVATIONS</span>
-            <h2>
-              OUR <span>PRODUCTS</span>
-            </h2>
-            <p>
-              Discover future products and innovations from ZYNEX.
-            </p>
-          </div>
-
-          <div className="products-grid">
-            {products.map((product) => (
-              <article className="product-card" key={product.number}>
-                <div className="product-placeholder">
-                  <span>＋</span>
-                </div>
-
-                <span className="product-tag">COMING SOON</span>
-
-                <h3>{product.title}</h3>
-                <p>{product.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* BLOG */}
-        <section className="blog section" id="blog">
-          <div className="section-heading">
-            <span>THOUGHTS & IDEAS</span>
-            <h2>
-              TECH <span>INSIGHTS</span>
-            </h2>
-          </div>
-
-          <div className="simple-content-card">
-            <div className="blog-icon">✦</div>
-
-            <h3>THE FUTURE STARTS WITH AN IDEA.</h3>
-
-            <p>
-              We are exploring the possibilities of emerging
-              technologies. Stay connected for future updates
-              and insights from ZYNEX.
-            </p>
-          </div>
-        </section>
-
-        {/* LEADERSHIP TEAM */}
-        <section className="founder section" id="team">
-          <div className="section-heading">
-            <span>THE PEOPLE BEHIND ZYNEX</span>
-
-            <h2>
-              OUR <span>LEADERSHIP TEAM</span>
-            </h2>
-
-            <p>
-              Meet the team building the future with technology.
-            </p>
-          </div>
-
-          <div className="team-grid">
-            {team.map((member) => (
-              <article className="team-card" key={member.initials}>
-                <div className="team-photo-placeholder">
-                  {member.initials}
-                </div>
-
-                <span className="team-role">{member.role}</span>
-
-                <h3>{member.name}</h3>
-
-                <p>{member.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* CAREERS */}
-        <section className="careers section" id="careers">
-          <div className="section-heading">
-            <span>GROW WITH US</span>
-            <h2>
-              CAREER <span>OPPORTUNITIES</span>
-            </h2>
-          </div>
-
-          <div className="simple-content-card">
-            <h3>CREATE. LEARN. INNOVATE.</h3>
-
-            <p>
-              Interested in technology and innovation?
-              Connect with us to explore future opportunities.
-            </p>
-
-            <a href="#contact" className="btn-primary">
-              GET IN TOUCH
+            <a href="#contact" className="secondary-btn">
+              CONTACT US
             </a>
           </div>
-        </section>
+        </div>
 
-        {/* CONTACT */}
-        <section className="contact section" id="contact">
-          <div className="section-heading">
-            <span>LET'S CONNECT</span>
+        <div className="hero-visual">
+          <div className="orbit">
+            <div className="orbit-center">Z</div>
+          </div>
+          <div className="hero-symbol">✦</div>
+        </div>
+      </section>
 
-            <h2>
-              CONTACT <span>US</span>
-            </h2>
+      {/* ABOUT */}
+      <section className="section about-section" id="about">
+        <p className="section-tag">WHO WE ARE</p>
+        <h2>ABOUT <span>ZYNEX</span></h2>
+
+        <p className="section-description">
+          ZYNEX Technologies is an innovation-focused technology
+          brand driven by creativity, ideas and the power of
+          modern technology. Our vision is to explore new
+          possibilities and create solutions for a smarter future.
+        </p>
+
+        <h3 className="about-tagline">
+          INNOVATE. CREATE. INSPIRE.
+        </h3>
+      </section>
+
+      {/* SERVICES */}
+      <section className="section services-section" id="services">
+        <p className="section-tag">WHAT WE DO</p>
+        <h2>OUR <span>SERVICES</span></h2>
+
+        <div className="services-grid">
+          {services.map((service) => (
+            <div className="service-card" key={service.title}>
+              <div className="service-icon">{service.icon}</div>
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRODUCTS */}
+      <section className="section products-section" id="products">
+        <p className="section-tag">OUR INNOVATIONS</p>
+        <h2>OUR <span>PRODUCTS</span></h2>
+
+        <p className="section-description">
+          New original ZYNEX products are coming soon.
+        </p>
+
+        <div className="products-grid">
+          {products.map((product) => (
+            <div className="product-card" key={product.number}>
+              <div className="product-placeholder">
+                <span>PRODUCT {product.number}</span>
+                <h3>COMING SOON</h3>
+              </div>
+              <p>{product.title}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section className="section projects-section" id="projects">
+        <p className="section-tag">IDEAS & EXPLORATION</p>
+        <h2>OUR <span>PROJECTS</span></h2>
+
+        <div className="project-card">
+          <div className="project-icon">🌱</div>
+          <h3>SMART AGRICULTURE SYSTEM</h3>
+          <p>
+            A concept exploring smart farming through sensors,
+            automation and intelligent technology.
+          </p>
+          <span className="project-status">CONCEPT PROJECT</span>
+        </div>
+      </section>
+
+      {/* TEAM */}
+      <section className="section team-section" id="team">
+        <p className="section-tag">THE PEOPLE BEHIND ZYNEX</p>
+        <h2>OUR <span>TEAM</span></h2>
+
+        <p className="section-description">
+          Meet the people behind our vision and innovation.
+        </p>
+
+        <div className="team-grid">
+          {team.map((member) => (
+            <div className="team-card" key={member.name}>
+              <div className="team-image-wrapper">
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="team-photo"
+                  loading="lazy"
+                />
+              </div>
+
+              <h3>{member.name}</h3>
+              <p>{member.role}</p>
+              <span className="team-line"></span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="section contact-section" id="contact">
+        <p className="section-tag">GET IN TOUCH</p>
+        <h2>CONTACT <span>US</span></h2>
+
+        <div className="contact-grid">
+          <div className="contact-info">
+            <h3>LET'S CONNECT</h3>
 
             <p>
-              Have an idea or want to connect with ZYNEX?
+              Have an idea? Let's create something amazing together.
             </p>
-          </div>
 
-          <div className="contact-content">
-            <div className="contact-info">
-              <h3>LET'S BUILD SOMETHING GREAT.</h3>
-
-              <p>
-                Share your ideas, questions or collaboration
-                enquiries with us.
-              </p>
-
-              <div className="contact-detail">
-                <span>✉</span>
-                <a href="mailto:aizynex01@gmail.com">
-                  aizynex01@gmail.com
-                </a>
-              </div>
-
-              <div className="contact-detail">
-                <span>📱</span>
-
-                <a
-                  href="https://wa.me/91XXXXXXXXXX"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Chat with us on WhatsApp
-                </a>
-              </div>
-
-              <div className="contact-detail">
-                <span>📍</span>
-                <p>
-                  Wavi, Sinnar, Nashik,
-                  Maharashtra, India
-                </p>
-              </div>
+            <div className="contact-detail">
+              📧{" "}
+              <a href="mailto:aizynex01@gmail.com">
+                aizynex01@gmail.com
+              </a>
             </div>
 
-            <form
-              className="contact-form"
-              onSubmit={handleSubmit}
+            <div className="contact-detail">
+              📍 Wavi, Sinnar, Nashik, Maharashtra, India
+            </div>
+
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whatsapp-button"
             >
-              <input
-                name="name"
-                type="text"
-                placeholder="Your Name"
-                required
-              />
-
-              <input
-                name="email"
-                type="email"
-                placeholder="Your Email"
-                required
-              />
-
-              <input
-                name="subject"
-                type="text"
-                placeholder="Subject"
-                required
-              />
-
-              <textarea
-                name="message"
-                placeholder="Your Message"
-                rows="5"
-                required
-              ></textarea>
-
-              <button type="submit" className="btn-primary">
-                SEND MESSAGE
-              </button>
-
-              <p>{formStatus}</p>
-            </form>
+              🟢 Chat with us on WhatsApp
+            </a>
           </div>
-        </section>
-      </main>
+
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              required
+            />
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              required
+            />
+
+            <input
+              type="text"
+              name="subject"
+              placeholder="Subject"
+              required
+            />
+
+            <textarea
+              name="message"
+              placeholder="Your Message"
+              rows="5"
+              required
+            />
+
+            <input
+              type="hidden"
+              name="_subject"
+              value="New ZYNEX Website Enquiry"
+            />
+
+            <button type="submit">SEND MESSAGE</button>
+
+            {formStatus && <p>{formStatus}</p>}
+          </form>
+        </div>
+      </section>
 
       {/* FOOTER */}
       <footer className="footer">
-        <img
-          src="/zynex-logo.webp"
-          alt="ZYNEX Technologies"
-          className="footer-logo"
-        />
+        <img src="/zynex-logo.webp" alt="ZYNEX Technologies" />
 
-        <p>INNOVATE. CREATE. INSPIRE.</p>
+        <h3>INNOVATE. CREATE. INSPIRE.</h3>
         <p>Built in India. For a Brighter Tomorrow.</p>
 
-        <small>
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp: +91 98819 70904
+        </a>
+
+        <p className="copyright">
           © {new Date().getFullYear()} ZYNEX Technologies.
-          All rights reserved.
-        </small>
+          All Rights Reserved.
+        </p>
       </footer>
-    </>
+
+    </div>
   );
 }
 
