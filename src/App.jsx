@@ -81,6 +81,51 @@ function App() {
     },
   ];
 
+  const team = [
+    {
+      initials: "YW",
+      name: "Mr. Yash Wagh",
+      role: "FOUNDER",
+      description: "Founder – ZYNEX Technologies",
+    },
+    {
+      initials: "AG",
+      name: "Avdhut Galande",
+      role: "CO-FOUNDER",
+      description: "Co-Founder – ZYNEX Technologies",
+    },
+    {
+      initials: "CK",
+      name: "Chaitanya Kadam",
+      role: "CO-FOUNDER",
+      description: "Co-Founder – ZYNEX Technologies",
+    },
+    {
+      initials: "SN",
+      name: "Sai Navale",
+      role: "MANAGER",
+      description: "Manager – ZYNEX Technologies",
+    },
+  ];
+
+  const products = [
+    {
+      number: "01",
+      title: "PRODUCT 01",
+      description: "Our first ZYNEX product will be showcased here.",
+    },
+    {
+      number: "02",
+      title: "PRODUCT 02",
+      description: "New technology ideas are being explored.",
+    },
+    {
+      number: "03",
+      title: "PRODUCT 03",
+      description: "Stay connected for upcoming innovations.",
+    },
+  ];
+
   return (
     <>
       {/* INTRO ANIMATION */}
@@ -121,8 +166,9 @@ function App() {
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#services" onClick={closeMenu}>Services</a>
           <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#products" onClick={closeMenu}>Products</a>
           <a href="#blog" onClick={closeMenu}>Blog</a>
-          <a href="#founder" onClick={closeMenu}>Founder</a>
+          <a href="#team" onClick={closeMenu}>Our Team</a>
           <a href="#careers" onClick={closeMenu}>Careers</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
@@ -156,7 +202,6 @@ function App() {
             </div>
           </div>
 
-          {/* ZYNEX LOGO + ROCKET */}
           <div className="hero-visual">
             <div className="orbit orbit-one"></div>
             <div className="orbit orbit-two"></div>
@@ -224,14 +269,10 @@ function App() {
         <section className="services section" id="services">
           <div className="section-heading">
             <span>WHAT WE EXPLORE</span>
-
             <h2>
               OUR <span>SERVICES</span>
             </h2>
-
-            <p>
-              Ideas and technology for the next generation.
-            </p>
+            <p>Ideas and technology for the next generation.</p>
           </div>
 
           <div className="services-grid">
@@ -249,9 +290,7 @@ function App() {
                 </div>
 
                 <h3>{service.title}</h3>
-
                 <p>{service.description}</p>
-
                 <span className="service-line"></span>
               </article>
             ))}
@@ -262,7 +301,6 @@ function App() {
         <section className="projects section" id="projects">
           <div className="section-heading">
             <span>IDEAS IN DEVELOPMENT</span>
-
             <h2>
               OUR <span>PROJECTS</span>
             </h2>
@@ -294,11 +332,38 @@ function App() {
           </div>
         </section>
 
+        {/* PRODUCTS */}
+        <section className="products section" id="products">
+          <div className="section-heading">
+            <span>OUR INNOVATIONS</span>
+            <h2>
+              OUR <span>PRODUCTS</span>
+            </h2>
+            <p>
+              Discover future products and innovations from ZYNEX.
+            </p>
+          </div>
+
+          <div className="products-grid">
+            {products.map((product) => (
+              <article className="product-card" key={product.number}>
+                <div className="product-placeholder">
+                  <span>＋</span>
+                </div>
+
+                <span className="product-tag">COMING SOON</span>
+
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* BLOG */}
         <section className="blog section" id="blog">
           <div className="section-heading">
             <span>THOUGHTS & IDEAS</span>
-
             <h2>
               TECH <span>INSIGHTS</span>
             </h2>
@@ -317,32 +382,34 @@ function App() {
           </div>
         </section>
 
-        {/* FOUNDER */}
-        <section className="founder section" id="founder">
+        {/* LEADERSHIP TEAM */}
+        <section className="founder section" id="team">
           <div className="section-heading">
-            <span>THE VISION</span>
+            <span>THE PEOPLE BEHIND ZYNEX</span>
 
             <h2>
-              OUR <span>FOUNDER</span>
+              OUR <span>LEADERSHIP TEAM</span>
             </h2>
-          </div>
-
-          <div className="simple-content-card">
-            <img
-              src="/zynex-logo.webp"
-              alt="ZYNEX"
-              className="founder-logo"
-            />
-
-            <h3>
-              BUILT ON CURIOSITY. DRIVEN BY INNOVATION.
-            </h3>
 
             <p>
-              ZYNEX Technologies is driven by a passion for
-              learning, creativity and building future-focused
-              technology.
+              Meet the team building the future with technology.
             </p>
+          </div>
+
+          <div className="team-grid">
+            {team.map((member) => (
+              <article className="team-card" key={member.initials}>
+                <div className="team-photo-placeholder">
+                  {member.initials}
+                </div>
+
+                <span className="team-role">{member.role}</span>
+
+                <h3>{member.name}</h3>
+
+                <p>{member.description}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -350,7 +417,6 @@ function App() {
         <section className="careers section" id="careers">
           <div className="section-heading">
             <span>GROW WITH US</span>
-
             <h2>
               CAREER <span>OPPORTUNITIES</span>
             </h2>
@@ -395,7 +461,6 @@ function App() {
 
               <div className="contact-detail">
                 <span>✉</span>
-
                 <a href="mailto:aizynex01@gmail.com">
                   aizynex01@gmail.com
                 </a>
@@ -415,7 +480,6 @@ function App() {
 
               <div className="contact-detail">
                 <span>📍</span>
-
                 <p>
                   Wavi, Sinnar, Nashik,
                   Maharashtra, India
@@ -474,7 +538,6 @@ function App() {
         />
 
         <p>INNOVATE. CREATE. INSPIRE.</p>
-
         <p>Built in India. For a Brighter Tomorrow.</p>
 
         <small>

@@ -914,3 +914,109 @@ textarea {
     transform: scale(.9);
   }
 }
+
+/* PRODUCTS SECTION */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.product-card {
+  background: #101010;
+  border: 1px solid #292929;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.product-card:hover,
+.team-card:hover {
+  transform: translateY(-8px);
+  border-color: #ff3030;
+  box-shadow: 0 10px 35px rgba(255, 0, 0, 0.12);
+}
+
+.product-placeholder {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  color: #ff3030;
+  background: #181818;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.product-tag,
+.team-role {
+  color: #ff3838;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.product-card h3,
+.team-card h3 {
+  margin: 15px 0 10px;
+  color: white;
+}
+
+.product-card p,
+.team-card p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+/* LEADERSHIP TEAM */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.team-card {
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 15px;
+  padding: 25px 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.team-photo-placeholder {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #300000, #111);
+  border: 2px solid #ff3030;
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .team-grid,
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
